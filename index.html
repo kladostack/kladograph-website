@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kladograph: the live topology of your cloud network</title>
+<meta name="description" content="Kladograph reads the network of all your AWS accounts and draws it as one live map in your browser. Open source and read only.">
+<meta name="theme-color" content="#0d1b2c">
+<link rel="canonical" href="https://kladograph.kladostack.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kladograph: the live topology of your cloud network">
+<meta property="og:description" content="All your AWS accounts on one live map. Open source and read only.">
+<meta property="og:url" content="https://kladograph.kladostack.com/">
+<meta property="og:image" content="https://kladograph.kladostack.com/media/global.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/next-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#main"><img src="logo.svg" alt="">Kladograph</a>
+  <nav aria-label="Main">
+    <a href="#account-view">Features</a><a href="#security">Security</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a>
+    <a class="keep" href="#install">Install</a><a class="keep" href="https://github.com/kladostack/kladograph/blob/main/doc/README.md">Docs</a><a class="keep" href="https://github.com/kladostack/kladograph">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="hero-text">
+    <h1>The live topology of your cloud network</h1>
+    <div>
+      <p class="lead">Kladograph reads the network of all your AWS accounts and draws it as one map in your browser. It is open source, read only, and runs on your side.</p>
+      <div class="actions"><a class="button" href="#install">Install Kladograph</a><a class="button plain" href="https://github.com/kladostack/kladograph">View on GitHub</a></div>
+    </div>
+  </div>
+  <video data-autoplay class="screen" controls muted loop playsinline preload="metadata" width="2560" height="1440" poster="media/global.jpg" aria-label="The overview: every account on one map, with the path of a Transit Gateway lit up">
+        <source src="media/global-av1.mp4" type='video/mp4; codecs="av01.0.12M.08"'>
+        <source src="media/global.mp4" type="video/mp4">
+      </video>
+</section>
+
+  <section class="tier" id="account-view">
+    <div class="about"><h2>Follow the traffic of one account</h2><p>Open an account to see its Route Tables, VPCs, and Subnets. Click a VPC, and arrows show what leaves it, what reaches it, and through which Route Table.</p><p>The ingress map shows the Load Balancers, API Gateways, and WAF in front of each VPC.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/user-guide/dynamic-map.md">Read about the dynamic map</a></div>
+    <div class="content">
+      <video class="screen" controls muted loop playsinline preload="none" width="2560" height="1440" poster="media/account.jpg" aria-label="The account view: opening a VPC, its traffic, and its ingress map">
+        <source src="media/account-av1.mp4" type='video/mp4; codecs="av01.0.12M.08"'>
+        <source src="media/account.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+  <section class="tier" id="account-tree">
+    <div class="about"><h2>Find any Subnet in seconds</h2><p>The account tree goes from account to region, VPC, and Subnet. Search by name, id, IP address, or range, and only what matches stays on screen.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/user-guide/account-tree.md">Read about the account tree</a></div>
+    <div class="content">
+      <video class="screen" controls muted loop playsinline preload="none" width="2560" height="1440" poster="media/tree.jpg" aria-label="The account tree: from one account to its Subnets, and a search">
+        <source src="media/tree-av1.mp4" type='video/mp4; codecs="av01.0.12M.08"'>
+        <source src="media/tree.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+  <section class="tier" id="ipam">
+    <div class="about"><h2>Pick an address range that is really free</h2><p>IPAM shows used and free space in every pool, and the VPCs whose ranges overlap. It suggests a range for a new account, VPC, or Subnet, and you can reserve it.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/user-guide/ipam.md">Read about IPAM</a></div>
+    <div class="content">
+      <video class="screen" controls muted loop playsinline preload="none" width="2560" height="1440" poster="media/ipam.jpg" aria-label="IPAM: address pools, overlapping ranges, and a suggested range">
+        <source src="media/ipam-av1.mp4" type='video/mp4; codecs="av01.0.12M.08"'>
+        <source src="media/ipam.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+  <section class="tier" id="objects">
+    <div class="about"><h2>What is on the map</h2><p>Everything that routes, exposes, or protects your network, across accounts and regions. A shared Transit Gateway is linked to the account that owns it.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/user-guide/README.md">See the user guide</a></div>
+    <div class="content">
+      <ul class="objects"><li><img src="icons/transit-gateway.svg" alt="">Transit Gateways</li><li><img src="icons/route-table.svg" alt="">Route Tables</li><li><img src="icons/vpc.svg" alt="">VPCs and Subnets</li><li><img src="icons/internet-gateway.svg" alt="">Internet Gateways</li><li><img src="icons/nat-gateway.svg" alt="">NAT Gateways</li><li><img src="icons/vgw.svg" alt="">VPN Gateways</li><li><img src="icons/cgw.svg" alt="">Customer Gateways</li><li><img src="icons/vpn.svg" alt="">VPN Connections</li><li><img src="icons/elb.svg" alt="">Load Balancers</li><li><img src="icons/api-gateway.svg" alt="">API Gateways</li><li><img src="icons/cloudfront.svg" alt="">CloudFront</li><li><img src="icons/waf.svg" alt="">WAF</li><li><img src="icons/shield.svg" alt="">Shield</li></ul>
+    </div>
+  </section>
+  <section class="tier" id="security">
+    <div class="about"><h2>Read only, and careful with what it keeps</h2><p>The collector can look at your network. It cannot change it.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/operator-manual/security.md">Read the security page</a></div>
+    <div class="content">
+      <div class="kept">
+        <div><h3>Stored</h3><ul><li>What a resource is, such as its id, name, and tags</li><li>Its state</li><li>What it connects to</li></ul></div>
+        <div><h3>Never stored</h3><ul><li>Passwords, keys, and tokens</li><li>VPN pre-shared keys and device configurations</li><li>WAF rule contents and resource policies</li></ul></div>
+        <p class="note">The images and the Helm chart are signed by the workflow that builds them. <a href="https://github.com/kladostack/kladograph/blob/main/doc/install/README.md#verify-the-images">Check the signatures yourself</a> before you install.</p>
+      </div>
+    </div>
+  </section>
+  <section class="tier" id="install">
+    <div class="about"><h2>Install it where you work</h2><p>Start on your laptop with your own AWS profiles, or install it once on EKS for everyone.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/install/README.md">Compare the installs</a></div>
+    <div class="content">
+      <div class="tabs" role="tablist" aria-label="Where to install">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Amazon EKS</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Kubernetes on your machine</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Docker Compose</button>
+      </div>
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1"><p>Install it once, and your teams share it. The collector uses an IAM role that can read every account. Set up <a href="https://github.com/kladostack/kladograph/blob/main/doc/install/aws-access.md#server-mode">AWS access</a> first.</p><div class="cmd"><pre><code>curl -fsSLO https://raw.githubusercontent.com/kladostack/kladograph/main/doc/install/helm/examples/server-eks.yaml
+# put your account ids and the collector role&#x27;s ARN into server-eks.yaml
+helm install kladograph oci://ghcr.io/kladostack/charts/kladograph \
+  --namespace kladograph --create-namespace -f server-eks.yaml</code></pre></div><p><a href="https://github.com/kladostack/kladograph/blob/main/doc/install/helm/README.md">Every Helm setting</a></p></div>
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>The collector uses your own AWS profiles. This example uses k3d.</p><div class="cmd"><pre><code>k3d cluster create kladograph -v &quot;$HOME/.aws:/host/aws@all&quot;
+helm install kladograph oci://ghcr.io/kladostack/charts/kladograph \
+  --namespace kladograph --create-namespace \
+  --set deployMode=local --set localAws.hostPath=/host/aws \
+  --set localAws.runAsUser=$(id -u) --set localAws.runAsGroup=$(id -g) \
+  --set memgraph.deploy=true --set &#x27;accounts={111111111111,222222222222}&#x27;</code></pre></div><p><a href="https://github.com/kladostack/kladograph/blob/main/doc/install/helm/README.md#local-mode-on-a-cluster-on-your-machine">Local mode with Helm</a></p></div>
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>The collector uses your own AWS profiles.</p><div class="cmd"><pre><code>git clone https://github.com/kladostack/kladograph.git
+cd kladograph</code></pre></div><p>Put your account ids in <code>deploy/config/accounts.yaml</code>:</p><div class="cmd"><pre><code>- &quot;111111111111&quot;
+- &quot;222222222222&quot;
+# add one line per account</code></pre></div><p>Start it, then open <code>http://localhost:8080</code>:</p><div class="cmd"><pre><code>KLADOGRAPH_UID=$(id -u) KLADOGRAPH_GID=$(id -g) docker compose up -d</code></pre></div><p><a href="https://github.com/kladostack/kladograph/blob/main/doc/install/docker-compose.md">Docker Compose in detail</a></p></div>
+    </div>
+  </section>
+  <section class="tier" id="roadmap">
+    <div class="about"><h2>What comes next</h2><p>AWS is the only cloud collected today. Tell us what you need first.</p><a href="https://github.com/kladostack/kladograph/discussions">Join the discussion</a></div>
+    <div class="content">
+      <dl class="plans"><div><dt>Direct Connect</dt><dd>Connections, virtual interfaces, and gateways, on the tiers the map already has for them.</dd></div><div><dt>Azure</dt><dd>Virtual networks and hubs, in the same map and the same database.</dd></div><div><dt>Google Cloud</dt><dd>VPC networks, routers, and connectivity hubs.</dd></div></dl>
+    </div>
+  </section>
+  <section class="tier" id="faq">
+    <div class="about"><h2>Questions</h2><a href="https://github.com/kladostack/kladograph/discussions">Ask another one</a></div>
+    <div class="content">
+      <details><summary>Can it change anything in my AWS accounts?</summary><p>No. The collector makes describe, list, and get calls only, and the role it uses has no write permission. You can read <a href="https://github.com/kladostack/kladograph/blob/main/deploy/iam/read-only-role-permissions.json">the full list of permissions</a>.</p></details><details><summary>Where does my data go?</summary><p>Into a graph database that runs next to the map, in your cluster or on your machine. There is no Kladograph cloud service, no account to create, and no usage data is sent.</p></details><details><summary>Do I need a Transit Gateway?</summary><p>No. Accounts that only have VPCs get their own tier and their own account view.</p></details><details><summary>Does it have a login?</summary><p>Not of its own. On a shared cluster you put one in front of it. The Helm chart can install oauth2-proxy and Dex for that, as described in <a href="https://github.com/kladostack/kladograph/blob/main/doc/install/authentication.md">Authentication</a>.</p></details><details><summary>How current is the map?</summary><p>It reloads by itself when a collection finishes. Collections run on an interval you choose, or only when you click Collect now.</p></details><details><summary>What does it cost?</summary><p>Nothing. Kladograph is open source under the <a href="https://github.com/kladostack/kladograph/blob/main/LICENSE">Apache License 2.0</a>.</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <a class="brand" href="#main"><img src="logo.svg" alt=""><span>Kladograph<span>by Kladostack</span></span></a>
+  <div class="links">
+    <div><h3>Product</h3><ul><li><a href="#install">Install</a></li><li><a href="https://github.com/kladostack/kladograph/blob/main/doc/README.md">Documentation</a></li><li><a href="https://github.com/kladostack/kladograph/releases">Releases</a></li></ul></div>
+    <div><h3>Community</h3><ul><li><a href="https://github.com/kladostack/kladograph">GitHub</a></li><li><a href="https://github.com/kladostack/kladograph/discussions">Discussions</a></li><li><a href="https://github.com/kladostack/kladograph/blob/main/CONTRIBUTING.md">Contributing</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li><a href="mailto:contact@kladostack.com">contact@kladostack.com</a></li><li><a href="https://github.com/kladostack/kladograph/blob/main/SECURITY.md">Report a security problem</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+  </div>
+  <p class="legal">The accounts in the videos are made up. AWS, Amazon EKS, and the names of AWS services are trademarks of Amazon.com, Inc. or its affiliates. Kladograph is not affiliated with Amazon.</p>
+</footer>
+</body>
+</html>

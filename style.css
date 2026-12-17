@@ -1,0 +1,106 @@
+@font-face{font-family:"Atkinson Next";src:url(fonts/next-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Next";src:url(fonts/next-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Atkinson Next";src:url(fonts/next-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Atkinson Next";src:url(fonts/next-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Atkinson Mono";src:url(fonts/mono-400.woff2) format("woff2");font-display:swap}
+
+/* The map's own dark palette. */
+:root{
+  --canvas:#0f1622; --board:#15263b; --edge:#2a4060;
+  --text:#e2e8f0; --muted:#a3b3c7; --wire:#34486a;
+  --focus:#fb923c; --leaf:#15803d; --link:#8ec1ff;
+  --pad:clamp(1.25rem,4vw,2.5rem); --page:76rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;color-scheme:dark}
+body{margin:0;background:var(--canvas);color:var(--text);font:400 1.0625rem/1.6 "Atkinson Next",system-ui,sans-serif}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.1}
+p{margin:0}
+code,pre{font-family:"Atkinson Mono",ui-monospace,monospace}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;z-index:9;background:#fff;color:#000;padding:.5rem 1rem}
+
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:1.75rem;padding:.8rem max(var(--pad),calc((100vw - var(--page))/2 + var(--pad)));background:#0d1b2c}
+.brand{display:flex;align-items:center;gap:.6rem;margin-right:auto;color:#fff;font-weight:700;font-size:1.2rem;text-decoration:none}
+.brand img{width:30px;height:30px}
+.top nav{display:flex;gap:1.5rem}
+.top a:not(.brand){color:var(--text);text-decoration:none}
+.top a:not(.brand):hover{color:#fff;text-decoration:underline}
+
+.hero{max-width:var(--page);margin:0 auto;padding:clamp(2.5rem,6vw,5rem) var(--pad) 0}
+.hero-text{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem 4rem;align-items:end}
+h1{font-size:clamp(2.6rem,5.2vw,4.4rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.lead{color:var(--muted);font-size:1.2rem;max-width:34rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.button{display:inline-block;padding:.7rem 1.25rem;border-radius:8px;border:2px solid var(--leaf);background:var(--leaf);color:#fff;font-weight:700;text-decoration:none}
+.button:hover{background:#166534;border-color:#166534}
+.button.plain{background:none;border-color:var(--edge)}
+.button.plain:hover{border-color:var(--muted)}
+.hero .screen{margin-top:clamp(2rem,4vw,3.5rem)}
+
+.screen{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0d141f;border:1px solid var(--edge);border-radius:10px}
+
+/* One column. A short wire joins each section to the one above it. */
+.tier{max-width:var(--page);margin:0 auto;padding:0 var(--pad)}
+.tier::before{content:"";display:block;width:4px;height:clamp(3.5rem,7vw,6rem);margin:0 0 2rem 5px;background:var(--wire);border-radius:2px}
+#security::before,#install::before,#roadmap::before,#faq::before{margin-top:1.75rem}
+.about{position:relative;max-width:46rem}
+.about::before{content:"";position:absolute;left:0;top:-2.6rem;width:14px;height:14px;border-radius:50%;background:var(--wire)}
+.tier h2{font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:800;letter-spacing:-.02em}
+.about p{margin-top:.9rem;color:var(--muted);font-size:1.12rem}
+.about a{display:inline-block;margin-top:.9rem;font-weight:600}
+.content{margin-top:2.25rem}
+
+.objects{display:grid;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));gap:1.4rem 1.5rem;margin:0;padding:0;list-style:none}
+.objects li{display:flex;align-items:center;gap:.8rem;font-weight:600}
+.objects img{width:44px;height:44px;padding:6px;border-radius:9px;background:#e9eef6}
+
+.kept{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 3.5rem}
+h3{font-size:1.3rem;font-weight:700}
+.kept ul{margin:1rem 0 0;padding:0;list-style:none}
+.kept li{padding:.6rem 0;border-top:1px solid var(--edge)}
+.note{grid-column:1/-1;color:var(--muted);max-width:44rem}
+
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.tabs button{font:inherit;font-weight:600;color:var(--text);background:none;border:2px solid var(--edge);border-radius:8px;padding:.5rem 1rem;cursor:pointer}
+.tabs button:hover{border-color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--board);border-color:#7c9cc4}
+.panel{margin-top:1.5rem}
+.panel>p{max-width:44rem}
+.panel>p+p{margin-top:1rem}
+.cmd{position:relative;margin:1.25rem 0}
+.cmd pre{margin:0;padding:3rem 1.25rem 1.1rem;overflow-x:auto;background:#0a111b;border:1px solid var(--edge);border-radius:8px;font-size:.92rem;line-height:1.65}
+.copy{position:absolute;top:.6rem;right:.6rem;font:600 .85rem "Atkinson Next",sans-serif;color:var(--text);background:var(--board);border:1px solid var(--edge);border-radius:6px;padding:.3rem .7rem;cursor:pointer}
+.copy:hover{border-color:var(--muted)}
+
+.plans{margin:0;display:grid;gap:1.75rem;max-width:44rem}
+.plans dt{font-size:1.3rem;font-weight:700}
+.plans dd{margin:.35rem 0 0;color:var(--muted)}
+details{max-width:46rem;border-top:1px solid var(--edge)}
+details:last-of-type{border-bottom:1px solid var(--edge)}
+summary{padding:1rem 0;font-weight:700;font-size:1.12rem;cursor:pointer}
+details p{padding:0 0 1.2rem 1.1rem;color:var(--muted)}
+
+footer{margin-top:clamp(4rem,8vw,7rem);display:grid;grid-template-columns:16rem minmax(0,1fr);gap:2.5rem 4rem;padding:4rem max(var(--pad),calc((100vw - var(--page))/2 + var(--pad))) 2.5rem;background:#0d1b2c}
+footer .brand{align-items:flex-start;margin:0}
+footer .brand span span{display:block;font-weight:400;font-size:1rem;color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:2rem}
+.links h3{font-size:1rem}
+.links ul{margin:.6rem 0 0;padding:0;list-style:none}
+.links li{margin:.35rem 0}
+.legal{grid-column:1/-1;color:var(--muted);font-size:.92rem;max-width:60rem}
+
+.text{max-width:var(--page);margin:0 auto;padding:clamp(2.5rem,6vw,5rem) var(--pad) 0}
+.text h1{margin-bottom:1.5rem}
+.text h2{margin:2rem 0 .5rem;font-size:1.4rem}
+.text p{max-width:46rem}
+
+@media (max-width:900px){
+  .top nav a:not(.keep){display:none}
+  .hero-text,footer{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){.kept{grid-template-columns:minmax(0,1fr)} .top{gap:1rem} .top nav{gap:1rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
