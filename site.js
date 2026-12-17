@@ -1,14 +1,21 @@
-// Only the opening video plays by itself, while it is on screen. The others wait for a click.
+// Every video plays by itself while it is on screen, and loads a little before that.
+// One the reader pauses stays paused. With reduced motion, they wait for a click.
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const near = new IntersectionObserver((entries) => {
+    for (const { target: v, isIntersecting } of entries) {
+      if (isIntersecting) { v.preload = "auto"; near.unobserve(v); }
+    }
+  }, { rootMargin: "100% 0px" });
   const seen = new IntersectionObserver((entries) => {
     for (const { target: v, isIntersecting } of entries) {
       if (isIntersecting && !v.dataset.stopped) v.play().catch(() => {});
       else if (!isIntersecting && !v.paused) { v.dataset.auto = "1"; v.pause(); }
     }
-  }, { threshold: 0.5 });
+  }, { threshold: 0.3 });
   for (const v of document.querySelectorAll("video[data-autoplay]")) {
     v.addEventListener("pause", () => { if (v.dataset.auto) delete v.dataset.auto; else if (!v.ended) v.dataset.stopped = "1"; });
     v.addEventListener("play", () => delete v.dataset.stopped);
+    near.observe(v);
     seen.observe(v);
   }
 }
