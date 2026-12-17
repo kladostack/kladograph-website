@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS Transit Gateway, VPC, and VPN map | Kladograph</title>
+<meta name="description" content="See your AWS Transit Gateways, VPCs, and VPNs on one live map, with Route Tables, peerings, and every account they are shared with. Open source, read only.">
+<meta name="theme-color" content="#0d1b2c">
+<link rel="canonical" href="https://kladograph.kladostack.com/transit-gateway-map.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AWS Transit Gateway, VPC, and VPN map | Kladograph">
+<meta property="og:description" content="See your AWS Transit Gateways, VPCs, and VPNs on one live map, with Route Tables, peerings, and every account they are shared with. Open source, read only.">
+<meta property="og:url" content="https://kladograph.kladostack.com/transit-gateway-map.html">
+<meta property="og:image" content="https://kladograph.kladostack.com/media/path.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/next-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><img src="/logo.svg" alt="">Kladograph</a>
+  <nav aria-label="Main"><a class="keep" href="/#install">Install</a><a class="keep" href="https://github.com/kladostack/kladograph/blob/main/doc/README.md">Docs</a><a class="keep" href="https://github.com/kladostack/kladograph">GitHub</a></nav>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="hero-text">
+    <h1>A live map of your Transit Gateways, VPCs, and VPNs</h1>
+    <div>
+      <p class="lead">Kladograph draws how your AWS networks connect: from a Subnet, through its Transit Gateway, to your offices and other accounts. It is open source and read only.</p>
+      <div class="actions"><a class="button" href="/#install">Install Kladograph</a><a class="button plain" href="https://github.com/kladostack/kladograph">View on GitHub</a></div>
+    </div>
+  </div>
+  <img class="screen shot" src="/media/path.jpg" width="2560" height="1440" alt="A shared Transit Gateway with its path lit: the account that owns it, the VPN Gateways and Customer Gateways behind it, and the Load Balancers in front">
+</section>
+
+  <section class="tier" id="shared">
+    <div class="about"><h2>See who owns it and who shares it</h2><p>A Transit Gateway shared through AWS Resource Access Manager shows up in many accounts under one id. The map shows it once in the account that owns it and once in each account that uses it, and links them.</p><p>Hover any of them, and the path lights up to its owner, VPN Gateways, and Customer Gateways.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/user-guide/dynamic-map.md">Read about the overview</a></div>
+    <div class="content">
+      <img class="screen shot" src="/media/open-card.jpg" width="1500" height="1380" loading="lazy" alt="An open account card, with the account that owns its Transit Gateway opened above it">
+    </div>
+  </section>
+  <section class="tier" id="routes">
+    <div class="about"><h2>Read the Route Tables without opening the console</h2><p>Open a Transit Gateway to see its Route Tables and the VPCs it reaches. Click a Route Table, and the Resource Detail window lists each route with its target, such as a VPC, a VPN Connection, or a peered Transit Gateway.</p><p>Moving arrows show the direction. Blue is traffic from a VPC up to its Route Table, and green is traffic from a Route Table down to a VPC.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/user-guide/account-view.md">Read about the account view</a></div>
+    <div class="content">
+      <img class="screen shot" src="/media/route-table.jpg" width="2560" height="1280" loading="lazy" alt="A Transit Gateway Route Table selected in the account view, with its routes listed and arrows from four VPCs">
+    </div>
+  </section>
+  <section class="tier" id="vpcs">
+    <div class="about"><h2>Open a VPC down to its Subnets</h2><p>See each VPC with its Availability Zones, private and public Subnets, NAT Gateways, and Internet Gateway. Click a Subnet to light its way out and the VPCs it peers with.</p><p>VPCs without a Transit Gateway are on the map too. Their accounts have a tier of their own.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/user-guide/account-view.md#transit-gateways-vpcs-and-traffic">Read about VPCs and traffic</a></div>
+    <div class="content">
+      <img class="screen shot" src="/media/open-vpc.jpg" width="2560" height="1440" loading="lazy" alt="An open VPC with one Subnet selected, its path lit to the NAT Gateway, the Transit Gateway, and the Customer Gateways">
+    </div>
+  </section>
+  <section class="tier" id="vpn">
+    <div class="about"><h2>Follow a VPN to your offices</h2><p>Customer Gateways, your side of each VPN, are at the top of the map. Hover one, and the path lights up to the VPN Gateway or Transit Gateway it connects to, and to the accounts behind it.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/user-guide/dynamic-map.md#the-overview">Read about the gateways</a></div>
+    <div class="content">
+      <video data-autoplay class="screen" controls muted loop playsinline preload="none" width="2560" height="1440" poster="/media/global.jpg" aria-label="The overview: hovering a Customer Gateway lights its path to the Transit Gateways">
+        <source src="/media/global-av1.mp4" type='video/mp4; codecs="av01.0.12M.08"'>
+        <source src="/media/global.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+  <section class="tier" id="answers">
+    <div class="about"><h2>Questions the map answers</h2></div>
+    <div class="content">
+      <div class="kept"><div><h3>Routing</h3><ul><li>Which Route Table does this VPC use?</li><li>Which Route Tables have a route to it?</li><li>Where does 10.0.0.0/8 go?</li></ul></div><div><h3>Connections</h3><ul><li>Which accounts use this Transit Gateway?</li><li>Which Transit Gateways are peered?</li><li>Which offices and data centers reach it over VPN?</li></ul></div></div>
+    </div>
+  </section>
+  <section class="tier" id="faq">
+    <div class="about"><h2>Questions</h2><a href="https://github.com/kladostack/kladograph/discussions">Ask another one</a></div>
+    <div class="content">
+      <details><summary>How is it different from AWS Network Manager?</summary><p>Network Manager is an AWS service where you register your Transit Gateways. Kladograph runs on your side and needs only a read-only role or profile in each account, with no AWS Organization. It also shows each account’s Subnets, Load Balancers, API Gateways, CloudFront, and WAF on the same map.</p></details><details><summary>What if I cannot read the account that owns the Transit Gateway?</summary><p>The Transit Gateway still shows in the accounts that use it, but its routes are missing. The map warns you and names the problem. Give the collector access to the owner account to fill them in.</p></details><details><summary>Does it show Direct Connect?</summary><p>Not yet. It is on the <a href="/#roadmap">roadmap</a>.</p></details><details><summary>Can it change my routes?</summary><p>No. The collector makes describe, list, and get calls only. You can read <a href="https://github.com/kladostack/kladograph/blob/main/deploy/iam/read-only-role-permissions.json">the full list of permissions</a>.</p></details><p class="more">See also: <a href="/aws-ingress-map.html">Load Balancers, CloudFront, WAF, and API Gateways on one map</a>, and <a href="/aws-cross-account-map.html">one network map across all your AWS accounts</a></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <a class="brand" href="/"><img src="/logo.svg" alt=""><span>Kladograph<span>by Kladostack</span></span></a>
+  <div class="links">
+    <div><h3>Product</h3><ul><li><a href="/#install">Install</a></li><li><a href="https://github.com/kladostack/kladograph/blob/main/doc/README.md">Documentation</a></li><li><a href="https://github.com/kladostack/kladograph/releases">Releases</a></li></ul></div>
+    <div><h3>Guides</h3><ul><li><a href="/cloud-network-map.html">Cloud network map</a></li><li><a href="/aws-cross-account-map.html">Cross-account map</a></li><li><a href="/transit-gateway-map.html">Transit Gateway, VPC, and VPN map</a></li><li><a href="/aws-ingress-map.html">Ingress and WAF map</a></li><li><a href="/aws-ipam.html">IPAM for AWS</a></li><li><a href="/cloudmapper-alternative.html">CloudMapper alternative</a></li></ul></div>
+    <div><h3>Community</h3><ul><li><a href="https://github.com/kladostack/kladograph">GitHub</a></li><li><a href="https://github.com/kladostack/kladograph/discussions">Discussions</a></li><li><a href="https://github.com/kladostack/kladograph/blob/main/CONTRIBUTING.md">Contributing</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li><a href="mailto:contact@kladostack.com">contact@kladostack.com</a></li><li><a href="https://github.com/kladostack/kladograph/blob/main/SECURITY.md">Report a security problem</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+  </div>
+  <p class="legal">The accounts in the pictures and videos are made up. AWS, Amazon EKS, and the names of AWS services are trademarks of Amazon.com, Inc. or its affiliates. Kladograph is not affiliated with Amazon.</p>
+</footer>
+</body>
+</html>

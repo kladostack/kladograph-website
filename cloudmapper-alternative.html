@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An open source CloudMapper alternative for AWS networks | Kladograph</title>
+<meta name="description" content="CloudMapper no longer maintains its network maps. See how Kladograph compares: what each one draws, how it stays current, and when CloudMapper fits better.">
+<meta name="theme-color" content="#0d1b2c">
+<link rel="canonical" href="https://kladograph.kladostack.com/cloudmapper-alternative.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="An open source CloudMapper alternative for AWS networks | Kladograph">
+<meta property="og:description" content="CloudMapper no longer maintains its network maps. See how Kladograph compares: what each one draws, how it stays current, and when CloudMapper fits better.">
+<meta property="og:url" content="https://kladograph.kladostack.com/cloudmapper-alternative.html">
+<meta property="og:image" content="https://kladograph.kladostack.com/media/path.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/next-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><img src="/logo.svg" alt="">Kladograph</a>
+  <nav aria-label="Main"><a class="keep" href="/#install">Install</a><a class="keep" href="https://github.com/kladostack/kladograph/blob/main/doc/README.md">Docs</a><a class="keep" href="https://github.com/kladostack/kladograph">GitHub</a></nav>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="hero-text">
+    <h1>A CloudMapper alternative for AWS network maps</h1>
+    <div>
+      <p class="lead">CloudMapper made AWS network maps popular, but its README now says that part is no longer maintained. Kladograph draws a live map of how your AWS networks are routed and connected.</p>
+      <div class="actions"><a class="button" href="/#install">Install Kladograph</a><a class="button plain" href="https://github.com/kladostack/kladograph">View on GitHub</a></div>
+    </div>
+  </div>
+  <img class="screen shot" src="/media/path.jpg" width="2560" height="1440" alt="Kladograph with the path of a shared Transit Gateway lit up">
+</section>
+
+  <section class="tier" id="compare">
+    <div class="about"><h2>They answer different questions</h2><p>CloudMapper draws which resources can reach each other through Security Groups. Kladograph draws how networks connect: Transit Gateways, Route Tables, peerings, and VPN.</p><a href="https://github.com/duo-labs/cloudmapper">CloudMapper on GitHub</a></div>
+    <div class="content">
+      <div class="table three" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">CloudMapper network map</th><th scope="col">Kladograph</th></tr></thead><tbody><tr><th scope="row">Lines on the map show</th><td>Security Group ingress rules</td><td>Routes, attachments, peerings, and VPN</td></tr><tr><th scope="row">Transit Gateways and Route Tables</th><td>Not drawn</td><td>Yes</td></tr><tr><th scope="row">EC2, RDS, and Lambda</th><td>Yes, inside a VPC</td><td>No</td></tr><tr><th scope="row">Load Balancers</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">API Gateways, CloudFront, WAF, and Shield</th><td>Not drawn</td><td>Yes</td></tr><tr><th scope="row">Staying current</th><td>You run commands for an account again</td><td>Collects on an interval, and the map reloads by itself</td></tr><tr><th scope="row">Security audit reports</th><td>Yes</td><td>No</td></tr><tr><th scope="row">Network map maintained</th><td>No, says its README</td><td>Yes</td></tr><tr><th scope="row">License</th><td>BSD 3-Clause</td><td>Apache 2.0</td></tr></tbody></table></div><p class="note more">Based on the CloudMapper README and network visualization docs, read in December 2026. <a href="mailto:contact@kladostack.com">Tell us</a> if something is wrong or has changed.</p>
+    </div>
+  </section>
+  <section class="tier" id="which">
+    <div class="about"><h2>Which one to use</h2></div>
+    <div class="content">
+      <div class="kept"><div><h3>Use Kladograph</h3><ul><li>To see many accounts on one map</li><li>To follow a route from a Subnet to a data center</li><li>To keep a shared map open for your team</li></ul></div><div><h3>Use CloudMapper</h3><ul><li>To audit an account for security problems</li><li>To find public hosts and open ports</li><li>To see which instances can talk to each other</li></ul></div></div>
+    </div>
+  </section>
+  <section class="tier" id="faq">
+    <div class="about"><h2>Questions</h2><a href="https://github.com/kladostack/kladograph/discussions">Ask another one</a></div>
+    <div class="content">
+      <details><summary>Can I import my CloudMapper data?</summary><p>No. Kladograph reads your accounts itself. You give it a list of account ids and read access.</p></details><details><summary>Does Kladograph show Security Groups?</summary><p>No. It shows how networks connect, not which ports are open.</p></details><details><summary>Is Kladograph related to CloudMapper?</summary><p>No. They are separate projects. CloudMapper comes from Duo Labs.</p></details><p class="more">See also: <a href="/transit-gateway-map.html">a live map of your Transit Gateways, VPCs, and VPNs</a></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <a class="brand" href="/"><img src="/logo.svg" alt=""><span>Kladograph<span>by Kladostack</span></span></a>
+  <div class="links">
+    <div><h3>Product</h3><ul><li><a href="/#install">Install</a></li><li><a href="https://github.com/kladostack/kladograph/blob/main/doc/README.md">Documentation</a></li><li><a href="https://github.com/kladostack/kladograph/releases">Releases</a></li></ul></div>
+    <div><h3>Guides</h3><ul><li><a href="/cloud-network-map.html">Cloud network map</a></li><li><a href="/aws-cross-account-map.html">Cross-account map</a></li><li><a href="/transit-gateway-map.html">Transit Gateway, VPC, and VPN map</a></li><li><a href="/aws-ingress-map.html">Ingress and WAF map</a></li><li><a href="/aws-ipam.html">IPAM for AWS</a></li><li><a href="/cloudmapper-alternative.html">CloudMapper alternative</a></li></ul></div>
+    <div><h3>Community</h3><ul><li><a href="https://github.com/kladostack/kladograph">GitHub</a></li><li><a href="https://github.com/kladostack/kladograph/discussions">Discussions</a></li><li><a href="https://github.com/kladostack/kladograph/blob/main/CONTRIBUTING.md">Contributing</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li><a href="mailto:contact@kladostack.com">contact@kladostack.com</a></li><li><a href="https://github.com/kladostack/kladograph/blob/main/SECURITY.md">Report a security problem</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+  </div>
+  <p class="legal">The accounts in the pictures and videos are made up. AWS, Amazon EKS, and the names of AWS services are trademarks of Amazon.com, Inc. or its affiliates. Kladograph is not affiliated with Amazon or with CloudMapper.</p>
+</footer>
+</body>
+</html>

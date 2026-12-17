@@ -42,6 +42,18 @@ h1{font-size:clamp(2.6rem,5.2vw,4.4rem);font-weight:800;letter-spacing:-.03em;li
 .hero .screen{margin-top:clamp(2rem,4vw,3.5rem)}
 
 .screen{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0d141f;border:1px solid var(--edge);border-radius:10px}
+.shot{aspect-ratio:auto}
+.more{margin-top:2rem}
+.table{overflow-x:auto}
+.table table{width:100%;min-width:38rem;border-collapse:collapse;text-align:left}
+.table th,.table td{padding:.7rem 1.5rem .7rem 0;border-top:1px solid var(--edge);vertical-align:top}
+.table thead th{border-top:0;font-size:1.12rem}
+.table tbody th{font-weight:600}
+.table td{color:var(--muted)}
+.table td strong{color:var(--text)}
+.table.three table{min-width:0}
+.tier:has(.kept,.table,.more)+.tier::before{margin-top:1.75rem}
+@media (max-width:600px){.three th,.three td{padding-right:.75rem;font-size:.95rem}.three thead th{font-size:.95rem}}
 
 /* One column. A short wire joins each section to the one above it. */
 .tier{max-width:var(--page);margin:0 auto;padding:0 var(--pad)}

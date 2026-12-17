@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS Load Balancer, CloudFront, WAF, and API Gateway map | Kladograph</title>
+<meta name="description" content="See what is in front of your AWS VPCs on one live map: Load Balancers, API Gateways, CloudFront, WAF, and Shield, across all your accounts. Open source.">
+<meta name="theme-color" content="#0d1b2c">
+<link rel="canonical" href="https://kladograph.kladostack.com/aws-ingress-map.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AWS Load Balancer, CloudFront, WAF, and API Gateway map | Kladograph">
+<meta property="og:description" content="See what is in front of your AWS VPCs on one live map: Load Balancers, API Gateways, CloudFront, WAF, and Shield, across all your accounts. Open source.">
+<meta property="og:url" content="https://kladograph.kladostack.com/aws-ingress-map.html">
+<meta property="og:image" content="https://kladograph.kladostack.com/media/ingress.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/next-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><img src="/logo.svg" alt="">Kladograph</a>
+  <nav aria-label="Main"><a class="keep" href="/#install">Install</a><a class="keep" href="https://github.com/kladostack/kladograph/blob/main/doc/README.md">Docs</a><a class="keep" href="https://github.com/kladostack/kladograph">GitHub</a></nav>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="hero-text">
+    <h1>See what is in front of every VPC</h1>
+    <div>
+      <p class="lead">Kladograph shows the Load Balancers, API Gateways, and CloudFront distributions of all your AWS accounts, and which of them WAF and Shield protect.</p>
+      <div class="actions"><a class="button" href="/#install">Install Kladograph</a><a class="button plain" href="https://github.com/kladostack/kladograph">View on GitHub</a></div>
+    </div>
+  </div>
+  <img class="screen shot" src="/media/ingress.jpg" width="2560" height="1440" alt="The ingress map: a Load Balancer lit down to its VPC and Subnets, with the WAF web ACL and Shield that protect it">
+</section>
+
+  <section class="tier" id="protected">
+    <div class="about"><h2>See what WAF and Shield protect</h2><p>Click a Load Balancer, an API Gateway, or a CloudFront distribution. Orange lines in a green glow lead to the web ACL and the Shield protection in front of it. No green line means Kladograph found neither for it.</p><p>It works the other way too. Click a web ACL to see everything it protects.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/user-guide/dynamic-map.md#route-highlights">Read about the lines</a></div>
+    <div class="content">
+      <img class="screen shot" src="/media/path.jpg" width="2560" height="1440" loading="lazy" alt="The overview with the ingress side of one account lit: Load Balancers, API Gateways, WAF, CloudFront, and Shield">
+    </div>
+  </section>
+  <section class="tier" id="ingress">
+    <div class="about"><h2>From the Load Balancer to the Subnet</h2><p>The ingress map shows one VPC at a time, with the Load Balancers and API Gateways in front of it and the Subnets behind them. Switch to the Account view to see them over all its VPCs.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/user-guide/account-view.md#the-ingress-map">Read about the ingress map</a></div>
+    <div class="content">
+      <video data-autoplay class="screen" controls muted loop playsinline preload="none" width="2560" height="1440" poster="/media/account.jpg" aria-label="The account view: opening a VPC, its traffic, and its ingress map">
+        <source src="/media/account-av1.mp4" type='video/mp4; codecs="av01.0.12M.08"'>
+        <source src="/media/account.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+  <section class="tier" id="resources">
+    <div class="about"><h2>What you see for each one</h2></div>
+    <div class="content">
+      <div class="table three" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">On the map</th><th scope="col">Linked to</th></tr></thead><tbody><tr><th scope="row">Load Balancers</th><td>By account and region</td><td>Their VPC and Subnets, web ACLs, and Shield</td></tr><tr><th scope="row">API Gateways</th><td>REST, HTTP, and WebSocket APIs</td><td>The Load Balancers they integrate with, web ACLs, and the VPC of a private API</td></tr><tr><th scope="row">CloudFront</th><td>Distributions, as global</td><td>Web ACLs and Shield</td></tr><tr><th scope="row">WAF</th><td>Web ACLs, regional and global</td><td>What they protect</td></tr><tr><th scope="row">Shield</th><td>Shield Advanced protections</td><td>What they protect</td></tr></tbody></table></div>
+    </div>
+  </section>
+  <section class="tier" id="faq">
+    <div class="about"><h2>Questions</h2><a href="https://github.com/kladostack/kladograph/discussions">Ask another one</a></div>
+    <div class="content">
+      <details><summary>Does it show my WAF rules?</summary><p>Only each rule’s name, priority, and kind. The contents of a rule, such as match strings and IP sets, are never stored.</p></details><details><summary>Does it show which Load Balancer a CloudFront distribution uses?</summary><p>Not as a line on the map. Click the distribution, and the Resource Detail window lists the domain of each of its origins.</p></details><details><summary>Does it show the targets behind a Load Balancer?</summary><p>No. The map ends at the Subnets. It does not read listeners, target groups, or instances.</p></details><details><summary>Can it find unprotected Load Balancers?</summary><p>You can see it on the map, one at a time or per account. There is no report or alert for it.</p></details><p class="more">See also: <a href="/transit-gateway-map.html">a live map of your Transit Gateways, VPCs, and VPNs</a></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <a class="brand" href="/"><img src="/logo.svg" alt=""><span>Kladograph<span>by Kladostack</span></span></a>
+  <div class="links">
+    <div><h3>Product</h3><ul><li><a href="/#install">Install</a></li><li><a href="https://github.com/kladostack/kladograph/blob/main/doc/README.md">Documentation</a></li><li><a href="https://github.com/kladostack/kladograph/releases">Releases</a></li></ul></div>
+    <div><h3>Guides</h3><ul><li><a href="/cloud-network-map.html">Cloud network map</a></li><li><a href="/aws-cross-account-map.html">Cross-account map</a></li><li><a href="/transit-gateway-map.html">Transit Gateway, VPC, and VPN map</a></li><li><a href="/aws-ingress-map.html">Ingress and WAF map</a></li><li><a href="/aws-ipam.html">IPAM for AWS</a></li><li><a href="/cloudmapper-alternative.html">CloudMapper alternative</a></li></ul></div>
+    <div><h3>Community</h3><ul><li><a href="https://github.com/kladostack/kladograph">GitHub</a></li><li><a href="https://github.com/kladostack/kladograph/discussions">Discussions</a></li><li><a href="https://github.com/kladostack/kladograph/blob/main/CONTRIBUTING.md">Contributing</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li><a href="mailto:contact@kladostack.com">contact@kladostack.com</a></li><li><a href="https://github.com/kladostack/kladograph/blob/main/SECURITY.md">Report a security problem</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+  </div>
+  <p class="legal">The accounts in the pictures and videos are made up. AWS, Amazon EKS, and the names of AWS services are trademarks of Amazon.com, Inc. or its affiliates. Kladograph is not affiliated with Amazon.</p>
+</footer>
+</body>
+</html>

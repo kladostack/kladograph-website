@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open source IPAM for AWS: free and overlapping CIDRs | Kladograph</title>
+<meta name="description" content="See used and free IP ranges across all your AWS accounts, find VPCs with overlapping CIDRs, and get a free range for the next one. Open source and read only.">
+<meta name="theme-color" content="#0d1b2c">
+<link rel="canonical" href="https://kladograph.kladostack.com/aws-ipam.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Open source IPAM for AWS: free and overlapping CIDRs | Kladograph">
+<meta property="og:description" content="See used and free IP ranges across all your AWS accounts, find VPCs with overlapping CIDRs, and get a free range for the next one. Open source and read only.">
+<meta property="og:url" content="https://kladograph.kladostack.com/aws-ipam.html">
+<meta property="og:image" content="https://kladograph.kladostack.com/media/ipam.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/next-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><img src="/logo.svg" alt="">Kladograph</a>
+  <nav aria-label="Main"><a class="keep" href="/#install">Install</a><a class="keep" href="https://github.com/kladostack/kladograph/blob/main/doc/README.md">Docs</a><a class="keep" href="https://github.com/kladostack/kladograph">GitHub</a></nav>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="hero-text">
+    <h1>See every IP range in your AWS accounts</h1>
+    <div>
+      <p class="lead">Kladograph reads the ranges your VPCs and Subnets really use, in all your accounts. It shows what is free, what overlaps, and which range to use next.</p>
+      <div class="actions"><a class="button" href="/#install">Install Kladograph</a><a class="button plain" href="https://github.com/kladostack/kladograph">View on GitHub</a></div>
+    </div>
+  </div>
+  <video data-autoplay class="screen" controls muted loop playsinline preload="metadata" width="2560" height="1440" poster="/media/ipam.jpg" aria-label="IPAM: address pools, overlapping ranges, and a suggested range">
+        <source src="/media/ipam-av1.mp4" type='video/mp4; codecs="av01.0.12M.08"'>
+        <source src="/media/ipam.mp4" type="video/mp4">
+      </video>
+</section>
+
+  <section class="tier" id="overlaps">
+    <div class="about"><h2>Find overlapping VPC CIDRs</h2><p>Two VPCs whose ranges overlap cannot be peered, and routing between them gets hard. IPAM compares every VPC in every account, marks the overlaps in red on the address map, and lists the VPCs involved.</p><p>Default VPCs, which all have the same range, are not counted, so the list shows only overlaps that matter.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/user-guide/ipam.md#overlaps">Read about overlaps</a></div>
+    <div class="content">
+      <img class="screen shot" src="/media/ipam-ip.jpg" width="2560" height="1440" loading="lazy" alt="IPAM listing the ranges of one pool in address order, with VPCs, Subnets, and the free blocks between them">
+    </div>
+  </section>
+  <section class="tier" id="free">
+    <div class="about"><h2>Get a range that is really free</h2><p>Say what it is for: a new account, a new VPC, a secondary range, or a new Subnet. Pick the size, and IPAM suggests a block next to others of the same kind.</p><p>Reserve it with a note, so nobody is offered it again. The reservation goes away by itself when the range is in use.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/user-guide/ipam.md#suggestion-mode">Read about suggestions</a></div>
+    <div class="content">
+      <img class="screen shot" src="/media/ipam-suggestion.jpg" width="2560" height="1440" loading="lazy" alt="IPAM suggesting a free range for a new Subnet">
+    </div>
+  </section>
+  <section class="tier" id="scope">
+    <div class="about"><h2>What it does and does not do</h2></div>
+    <div class="content">
+      <div class="kept"><div><h3>It does</h3><ul><li>Read the real ranges from AWS, with no spreadsheet to update</li><li>Cover every account and region you collect</li><li>Find a name, id, address, or range in one search</li></ul></div><div><h3>It does not</h3><ul><li>Create or change VPCs and Subnets in AWS</li><li>Stop someone from using a reserved range in AWS</li><li>Track single IP addresses or DNS names</li></ul></div></div>
+    </div>
+  </section>
+  <section class="tier" id="faq">
+    <div class="about"><h2>Questions</h2><a href="https://github.com/kladostack/kladograph/discussions">Ask another one</a></div>
+    <div class="content">
+      <details><summary>How is it different from Amazon VPC IPAM?</summary><p>Amazon VPC IPAM is an AWS service that can allocate ranges to VPCs and enforce rules. Kladograph only reads and suggests. It is open source, runs on your side, and shows the ranges next to the map of the network that uses them. You can use both.</p></details><details><summary>Can I use my own address pools?</summary><p>Yes. It starts with the three private ranges of RFC 1918, and you can replace them with your own. Everyone who uses the map shares them.</p></details><details><summary>Does it know ranges outside AWS?</summary><p>It does not read them, but you can reserve a range with a note, so it is not suggested.</p></details><p class="more">See also: <a href="/aws-cross-account-map.html">one network map across all your AWS accounts</a></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <a class="brand" href="/"><img src="/logo.svg" alt=""><span>Kladograph<span>by Kladostack</span></span></a>
+  <div class="links">
+    <div><h3>Product</h3><ul><li><a href="/#install">Install</a></li><li><a href="https://github.com/kladostack/kladograph/blob/main/doc/README.md">Documentation</a></li><li><a href="https://github.com/kladostack/kladograph/releases">Releases</a></li></ul></div>
+    <div><h3>Guides</h3><ul><li><a href="/cloud-network-map.html">Cloud network map</a></li><li><a href="/aws-cross-account-map.html">Cross-account map</a></li><li><a href="/transit-gateway-map.html">Transit Gateway, VPC, and VPN map</a></li><li><a href="/aws-ingress-map.html">Ingress and WAF map</a></li><li><a href="/aws-ipam.html">IPAM for AWS</a></li><li><a href="/cloudmapper-alternative.html">CloudMapper alternative</a></li></ul></div>
+    <div><h3>Community</h3><ul><li><a href="https://github.com/kladostack/kladograph">GitHub</a></li><li><a href="https://github.com/kladostack/kladograph/discussions">Discussions</a></li><li><a href="https://github.com/kladostack/kladograph/blob/main/CONTRIBUTING.md">Contributing</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li><a href="mailto:contact@kladostack.com">contact@kladostack.com</a></li><li><a href="https://github.com/kladostack/kladograph/blob/main/SECURITY.md">Report a security problem</a></li><li><a href="/privacy.html">Privacy</a></li></ul></div>
+  </div>
+  <p class="legal">The accounts in the pictures and videos are made up. AWS, Amazon EKS, and the names of AWS services are trademarks of Amazon.com, Inc. or its affiliates. Kladograph is not affiliated with Amazon.</p>
+</footer>
+</body>
+</html>
