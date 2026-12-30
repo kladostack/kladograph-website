@@ -37,17 +37,17 @@
       <div class="actions"><a class="button" href="#install">Install Kladograph</a><a class="button plain" href="https://github.com/kladostack/kladograph">View on GitHub</a></div>
     </div>
   </div>
-  <video data-autoplay class="screen" controls muted loop playsinline preload="metadata" width="2560" height="1440" poster="media/global.jpg" aria-label="The overview: every account on one map, with the path of a Transit Gateway lit up">
-        <source src="media/global-av1.mp4" type='video/mp4; codecs="av01.0.12M.08"'>
+  <video data-autoplay class="screen" controls muted loop playsinline preload="metadata" width="2560" height="1440" poster="media/global.jpg" aria-label="The overview: every account on one map, with the paths of a Transit Gateway and a Direct Connect location lit up">
+        <source src="media/global-av1.mp4" type='video/mp4; codecs="av01.0.12M.10"'>
         <source src="media/global.mp4" type="video/mp4">
       </video>
 </section>
 
   <section class="tier" id="account-view">
-    <div class="about"><h2>Follow the traffic of one account</h2><p>Open an account to see its Route Tables, VPCs, and Subnets. Click a VPC, and arrows show what leaves it, what reaches it, and through which Route Table.</p><p>The ingress map shows the Load Balancers, API Gateways, and WAF in front of each VPC.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/user-guide/account-view.md">Read about the account view</a></div>
+    <div class="about"><h2>Follow the traffic of one account</h2><p>Open an account to see its Route Tables, VPCs, and Subnets. Click a VPC, and arrows show what leaves it, what reaches it, and through which Route Table.</p><p>The ingress map shows the Load Balancers, API Gateways, and WAF in front of each VPC.</p><p>You can also turn on Network ACLs and Security Groups, and read their rules for a Subnet or a VPC.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/user-guide/account-view.md">Read about the account view</a></div>
     <div class="content">
-      <video data-autoplay class="screen" controls muted loop playsinline preload="none" width="2560" height="1440" poster="media/account.jpg" aria-label="The account view: opening a VPC, its traffic, and its ingress map">
-        <source src="media/account-av1.mp4" type='video/mp4; codecs="av01.0.12M.08"'>
+      <video data-autoplay class="screen" controls muted loop playsinline preload="none" width="2560" height="1440" poster="media/account.jpg" aria-label="The account view: opening a VPC, its traffic, its Direct Connect path, its Network ACL and Security Groups, and its ingress map">
+        <source src="media/account-av1.mp4" type='video/mp4; codecs="av01.0.12M.10"'>
         <source src="media/account.mp4" type="video/mp4">
       </video>
     </div>
@@ -56,7 +56,7 @@
     <div class="about"><h2>Find any Subnet in seconds</h2><p>The account tree goes from account to region, VPC, and Subnet. Search by name, id, IP address, or range, and only what matches stays on screen.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/user-guide/account-tree.md">Read about the account tree</a></div>
     <div class="content">
       <video data-autoplay class="screen" controls muted loop playsinline preload="none" width="2560" height="1440" poster="media/tree.jpg" aria-label="The account tree: from one account to its Subnets, and a search">
-        <source src="media/tree-av1.mp4" type='video/mp4; codecs="av01.0.12M.08"'>
+        <source src="media/tree-av1.mp4" type='video/mp4; codecs="av01.0.12M.10"'>
         <source src="media/tree.mp4" type="video/mp4">
       </video>
     </div>
@@ -65,7 +65,7 @@
     <div class="about"><h2>Pick an address range that is really free</h2><p>IPAM shows used and free space in every pool, and the VPCs whose ranges overlap. It suggests a range for a new account, VPC, or Subnet, and you can reserve it.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/user-guide/ipam.md">Read about IPAM</a></div>
     <div class="content">
       <video data-autoplay class="screen" controls muted loop playsinline preload="none" width="2560" height="1440" poster="media/ipam.jpg" aria-label="IPAM: address pools, overlapping ranges, and a suggested range">
-        <source src="media/ipam-av1.mp4" type='video/mp4; codecs="av01.0.12M.08"'>
+        <source src="media/ipam-av1.mp4" type='video/mp4; codecs="av01.0.12M.10"'>
         <source src="media/ipam.mp4" type="video/mp4">
       </video>
     </div>
@@ -73,14 +73,14 @@
   <section class="tier" id="objects">
     <div class="about"><h2>What is on the map</h2><p>Everything that routes, exposes, or protects your network, across accounts and regions. A shared Transit Gateway is linked to the account that owns it.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/user-guide/README.md">See the user guide</a></div>
     <div class="content">
-      <ul class="objects"><li><img src="icons/transit-gateway.svg" alt="">Transit Gateways</li><li><img src="icons/route-table.svg" alt="">Route Tables</li><li><img src="icons/vpc.svg" alt="">VPCs and Subnets</li><li><img src="icons/internet-gateway.svg" alt="">Internet Gateways</li><li><img src="icons/nat-gateway.svg" alt="">NAT Gateways</li><li><img src="icons/vgw.svg" alt="">VPN Gateways</li><li><img src="icons/cgw.svg" alt="">Customer Gateways</li><li><img src="icons/vpn.svg" alt="">VPN Connections</li><li><img src="icons/elb.svg" alt="">Load Balancers</li><li><img src="icons/api-gateway.svg" alt="">API Gateways</li><li><img src="icons/cloudfront.svg" alt="">CloudFront</li><li><img src="icons/waf.svg" alt="">WAF</li><li><img src="icons/shield.svg" alt="">Shield</li></ul>
+      <ul class="objects"><li><img src="icons/transit-gateway.svg" alt="">Transit Gateways</li><li><img src="icons/route-table.svg" alt="">Route Tables</li><li><img src="icons/vpc.svg" alt="">VPCs and Subnets</li><li><img src="icons/internet-gateway.svg" alt="">Internet Gateways</li><li><img src="icons/nat-gateway.svg" alt="">NAT Gateways</li><li><img src="icons/vgw.svg" alt="">VPN Gateways</li><li><img src="icons/cgw.svg" alt="">Customer Gateways</li><li><img src="icons/vpn.svg" alt="">VPN Connections</li><li><img src="icons/direct-connect.svg" alt="">Direct Connect</li><li><img src="icons/elb.svg" alt="">Load Balancers</li><li><img src="icons/api-gateway.svg" alt="">API Gateways</li><li><img src="icons/cloudfront.svg" alt="">CloudFront</li><li><img src="icons/waf.svg" alt="">WAF</li><li><img src="icons/shield.svg" alt="">Shield</li><li><img src="icons/network-acl.svg" alt="">Network ACLs</li><li><img src="icons/security-group.svg" alt="">Security Groups</li></ul>
     </div>
   </section>
   <section class="tier" id="security">
     <div class="about"><h2>Read only, and careful with what it keeps</h2><p>The collector can look at your network. It cannot change it.</p><a href="https://github.com/kladostack/kladograph/blob/main/doc/operator-manual/security.md">Read the security page</a></div>
     <div class="content">
       <div class="kept">
-        <div><h3>Stored</h3><ul><li>What a resource is, such as its id, name, and tags</li><li>Its state</li><li>What it connects to</li></ul></div>
+        <div><h3>Stored</h3><ul><li>What a resource is, such as its id, name, and tags</li><li>Its state</li><li>What it connects to</li><li>Network ACL and Security Group rules, only if you turn them on</li></ul></div>
         <div><h3>Never stored</h3><ul><li>Passwords, keys, and tokens</li><li>VPN pre-shared keys and device configurations</li><li>WAF rule contents and resource policies</li></ul></div>
         <p class="note">The images and the Helm chart are signed by the workflow that builds them. <a href="https://github.com/kladostack/kladograph/blob/main/doc/install/README.md#verify-the-images">Check the signatures yourself</a> before you install.</p>
       </div>
@@ -113,7 +113,7 @@ cd kladograph</code></pre></div><p>Put your account ids in <code>deploy/config/a
   <section class="tier" id="roadmap">
     <div class="about"><h2>What comes next</h2><p>AWS is the only cloud collected today. Tell us what you need first.</p><a href="https://github.com/kladostack/kladograph/discussions">Join the discussion</a></div>
     <div class="content">
-      <dl class="plans"><div><dt>Direct Connect</dt><dd>Connections, virtual interfaces, and gateways, on the tiers the map already has for them.</dd></div><div><dt>Azure</dt><dd>Virtual networks and hubs, in the same map and the same database.</dd></div><div><dt>Google Cloud</dt><dd>VPC networks, routers, and connectivity hubs.</dd></div></dl>
+      <dl class="plans"><div><dt>Azure</dt><dd>Virtual networks and hubs, in the same map and the same database.</dd></div><div><dt>Google Cloud</dt><dd>VPC networks, routers, and connectivity hubs.</dd></div></dl>
     </div>
   </section>
   <section class="tier" id="faq">
